@@ -1,56 +1,26 @@
-This line of work develops a structural framework for reconstructing decision-relevant signals under partial observability. In this framework, uncertainties such as disturbances, interaction forces, and hidden dynamics are modeled as latent structural variables. The objective is to reconstruct residual signals that expose internal system behavior when sensing is severely limited.
+Robotic systems operating in physical environments are inevitably exposed to external disturbances and unexpected contacts. However, interaction forces and disturbance torques are often not directly measurable, making it difficult to detect collisions and distinguish unintended impacts from expected physical interactions. Reliable disturbance estimation and timely collision detection are therefore essential for robotic safety monitoring and protective control.
 
-The framework organizes reconstruction strategies according to the degree of structural knowledge available about the system.
+This research investigates methods for reconstructing external disturbances and identifying unexpected contact events in robotic systems, addressing two related challenges: 
 
-- ***Known Internal Structure***: When system dynamics are known, observer design provides structured residual reconstruction.
-Sliding-mode disturbance observers and hybrid observers are used to recover hidden inputs and interaction forces with robustness guarantees.  [<a href="https://www.researchgate.net/publication/361640460_Disturbance_estimation_for_robotic_systems_using_continuous_integral_sliding_mode_observers" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>][<a href="https://github.com/zhang-zengjie/smc-for-robot" title="Implementation"><img src="logos/code-svgrepo-com.svg" 
-            alt="Implementation" 
-            width="20"
-            title="Implementation"
-            style="vertical-align: middle;"></a>]
+> How to accurately estimate external interaction forces from limited sensor measurements, and 
+> How to detect and classify collisions before the associated signal patterns are fully developed.
 
-- ***Unknown Internal Structure***: When structural knowledge is unavailable, historical data patterns are leveraged. Learning-based estimators combined with Bayesian inference reconstruct latent interaction variables through statistical regularity.  [<a href="https://www.researchgate.net/publication/341956503_An_Online_Robot_Collision_Detection_and_Identification_Scheme_by_Supervised_Learning_and_Bayesian_Decision_Theory" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>][<a href="https://github.com/zhang-zengjie/robocol-detect" title="Implementation"><img src="logos/code-svgrepo-com.svg" 
-            alt="Implementation" 
-            width="20"
-            title="Implementation"
-            style="vertical-align: middle;"></a>][ <a href="https://zenodo.org/records/6461868" title="Dataset"><img src="logos/data-service-svgrepo-com.svg" 
-            alt="Dataset" 
-            width="16"
-            title="Dataset"
-            style="vertical-align: middle;"></a> ][ <a href="https://youtu.be/w_9OXqCaE20" title="Demo Video"><img src="logos/video-svgrepo-com.svg" 
-            alt="Demo Video" 
-            width="20"
-            title="Demo Video"
-            style="vertical-align: middle;"></a> ]
+**Model-Based Disturbance Estimation** employs sliding-mode observer techniques to reconstruct external disturbance torques from robot dynamics and available measurements. A cascaded integral structure was developed for an Integral Sliding Mode Observer (ISMO), addressing state-observation challenges while avoiding the direct use of conventional differentiators and their associated robustness limitations. The resulting disturbance estimates provide information about external interactions that cannot be directly measured.
 
-- ***Partially Known Structure***: When system structure is only partially specified, adaptive observers bridge parametric uncertainty and model incompleteness, enabling online structural refinement.  [<a href="https://www.researchgate.net/publication/373477819_Adaptive_Observer_for_a_Class_of_Systems_with_Switched_Unknown_Parameters_Using_DREM" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>]
+**Learning-Based Collision Detection and Classification** combines supervised learning with Bayesian decision theory to identify contact events and distinguish accidental collisions from intentional interactions. A key challenge is making reliable decisions from incomplete transient signals before the collision response has fully developed. By combining learned classification with probabilistic inference, the approach supports rapid collision detection and contact classification under incomplete observations.
 
-Reconstructed signals are not just diagnostic artifacts. They can be used to proactively mitigate structured uncertainty through feedforward compensation. While such compensation does not replace robust suppression during transients, it has been shown to significantly improve steady-state performance. [<a href="https://www.researchgate.net/publication/319362756_Protective_control_for_robot_manipulator_by_sliding_mode_based_disturbance_reconstruction_approach" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>][ <a href="https://youtu.be/SOQ6isldjx4" title="Demo Video"><img src="logos/video-svgrepo-com.svg" 
-            alt="Demo Video" 
-            width="20"
-            title="Demo Video"
-            style="vertical-align: middle;"></a> ]
+Related work further investigates adaptive observer design under uncertain system parameters and the use of reconstructed disturbance signals for feedforward compensation in protective robot control.
 
-Historically, this body of work represents a pre–AI era methodology for signal construction under uncertainty:
+Together, these studies establish a foundation in **robotic safety monitoring**, connecting model-based disturbance estimation, learning-based collision detection, and protective control. They demonstrate how hidden external interactions can be reconstructed and interpreted to support timely identification of potentially hazardous contact events in robotic systems.
 
-- When structure is known → *exploit it*
-- When structure is unknown → *infer it statistically*
-- When structure is partial → *adaptively refine it*
+### Selected Work
 
-It establishes a systematic approach to extracting high-quality latent signals from limited sensing, a foundation for both system validation and risk-aware control.
+- [*Integral Sliding-Mode Observer-Based Disturbance Estimation for Euler–Lagrangian Systems*](https://www.researchgate.net/publication/336862455_Integral_Sliding-Mode_Observer-Based_Disturbance_Estimation_for_Euler-Lagrangian_Systems) · [*Repository*](https://github.com/zhang-zengjie/smc-for-robot)
+
+- [*An Online Robot Collision Detection and Identification Scheme by Supervised Learning and Bayesian Decision Theory*](https://www.researchgate.net/publication/341956503_An_Online_Robot_Collision_Detection_and_Identification_Scheme_by_Supervised_Learning_and_Bayesian_Decision_Theory) · [*Repository*](https://github.com/zhang-zengjie/robocol-detect) · [*Dataset*](https://zenodo.org/records/6461868) · [*Media*](https://youtu.be/w_9OXqCaE20)
+
+### Explorative Work
+
+- [*Disturbance_estimation_for_robotic_systems_using_continuous_integral_sliding_mode_observers*](https://www.researchgate.net/publication/361640460_Disturbance_estimation_for_robotic_systems_using_continuous_integral_sliding_mode_observers) · [*Repository*](https://github.com/zhang-zengjie/smc-for-robot)
+
+- [*Protective Control for Robot Manipulator by Sliding Mode Based Disturbance Reconstruction Approach*](https://www.researchgate.net/publication/319362756_Protective_control_for_robot_manipulator_by_sliding_mode_based_disturbance_reconstruction_approach) · [*Media*](https://youtu.be/SOQ6isldjx4)

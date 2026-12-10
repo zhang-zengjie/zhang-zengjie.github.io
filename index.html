@@ -59,49 +59,30 @@
         </section>
 
         <section>
-          <h2>Technology Blueprint</h2>
-          
-          <!-- 项目容器 - 所有项目都会动态加载到这里 -->
-          <div id="projects-container"></div>
-        </section>
-
-        <section>
-          <h2>Ongoing Projects</h2>
-
-        <div class="project">
-          <div class="project-title">
-            Specification-Centered Safety Validation Benchmark (2025 - )
-          </div>
-
-          <div class="project-description">
-            I am currently developing a specification-centered testing and validation framework 
-            for safety-critical autonomous systems. The goal is to move beyond scenario enumeration 
-            and toward property-driven evaluation of system behavior under structured uncertainty.
-
-            The framework integrates formal specifications, risk-aware modeling, and 
-            adversarial scenario generation to construct measurable safety boundaries 
-            instead of isolated test cases.
-
-            The core infrastructure and implementation are under active development 
-            as part of a startup initiative. Architectural concepts and methodology 
-            can be discussed upon request.
-          </div>
-
-          <div class="project-links">
-            <span class="ongoing-tag">In Development · Proprietary Implementation</span>
-          </div>
-        </div>
-
-        </section>
-        <section>
           <h2>Recent Writing</h2>
           <ul class="blog-list">
             <li><a href="https://blogs.zengjiezhang.com/?blogId=20260908">Why Is Formalizing Regulations So Difficult?</a></li>
             <li><a href="https://blogs.zengjiezhang.com/?blogId=20260316">High Accuracy, Low Understanding: The Hidden Gap in Autonomous Driving Safety</a></li>
           </ul>
         </section>
+
+        <section>
+          <h2>Ongoing Projects</h2>
+          <div id="ongoing-projects-container"></div>
+        </section>
+
+        <section>
+          <h2>Core Research Projects</h2>
+          <div id="projects-container"></div>
+        </section>
+
+        <section>
+          <h2>Explorative Projects</h2>
+          <div id="explorative-projects-container"></div>
+        </section>
+        
         <footer>
-          © Zengjie Zhang · Personal Portfolio · <a href="mailto:zengjie@azonai.co">Contact</a>
+          © Zengjie Zhang · Personal Portfolio
         </footer>
       </main>
     </div>
@@ -114,12 +95,31 @@
   <script src="js/markdown-loader.js"></script>
   <script src="js/project-loader.js"></script>
   <script>
+
     // 初始化项目加载器
-    const projectLoader = new ProjectLoader();
     
+    const ongoingProjectLoader = new ProjectLoader({
+        indexUrl: 'projects/ongoing-index.json',
+        containerId: 'ongoing-projects-container'
+      });
+    
+    const projectLoader = new ProjectLoader({
+      indexUrl: 'projects/index.json',
+      containerId: 'projects-container'
+    });
+    
+    
+    const explorativeProjectLoader = new ProjectLoader({
+      indexUrl: 'projects/explorative-index.json',
+      containerId: 'explorative-projects-container'
+    });
+
     // 页面加载完成后渲染所有项目
     document.addEventListener('DOMContentLoaded', () => {
+      
+      ongoingProjectLoader.loadAndRenderAllProjects();
       projectLoader.loadAndRenderAllProjects();
+      explorativeProjectLoader.loadAndRenderAllProjects();
     });
   </script>
 </body>

@@ -1,65 +1,31 @@
-This research program establishes a *specification-grounded architecture* for *probabilistic risk-aware control* in safety-critical multi-agent systems. At its core lies an explicit operational definition of risk: **the probability of violating a formal safety specification $\varphi$.** Control synthesis is therefore framed as enforcing quantified guarantees of the form $P(\lnot \varphi) \le \varepsilon$.
+Safety assessment evaluates whether a system operates within acceptable safety limits. **Quantitative safety assessment** expresses risk through measurable metrics, such as the probability of violating safety requirements, providing a basis for safety-informed design and control decisions.
 
-This formulation transforms safety from a Boolean constraint into a measurable system-level contract. Controllers are designed to be probabilistically correct-by-design, providing sound—though not necessarily complete—satisfaction guarantees. 
+Building on this principle, this research investigates **risk-aware design** through two interconnected challenges:
 
-In this program, four architectural dimensions of risk-aware control are explored:
+> **Uncertainty Characterization for Risk Quantification:** How can stochastic uncertainty in system behaviour be characterized and translated into quantitative risk measures?
+>
+> **Risk-Aware Control Design:** How can these measures guide controller design to keep safety risks within acceptable limits?
 
-- ***Intent Uncertainty***: The intentions of other agents are modeled as structured random variables. Uncertainty is explicitly propagated through the control pipeline to quantify violation probabilities at the specification level. [<a href="https://arxiv.org/abs/2404.09037" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>][<a href="https://github.com/zhang-zengjie/pce-intent-aware-control" title="Implementation"><img src="logos/code-svgrepo-com.svg" 
-            alt="Implementation" 
-            width="20"
-            title="Implementation"
-            style="vertical-align: middle;"></a>][ <a href="https://youtu.be/Pvaj_e2hlY0?si=6VZd67yJaP3ChGmM" title="Demo Video"><img src="logos/video-svgrepo-com.svg" 
-            alt="Demo Video" 
-            width="20"
-            title="Demo Video"
-            style="vertical-align: middle;"></a> ]
+For safety-critical autonomous systems, risk is defined as the probability of violating a formal safety specification $\varphi$ , subject to an acceptable threshold $\varepsilon$ :
 
-- ***Runtime Specifications***: New constraints may evolve during execution.
-The architecture maintains probabilistic guarantees under dynamically introduced specifications, enabling adaptive safety governance. [<a href="https://arxiv.org/abs/2402.03165" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>][<a href="https://github.com/zhang-zengjie/ram-ruts" title="Implementation"><img src="logos/code-svgrepo-com.svg" 
-            alt="Implementation" 
-            width="20"
-            title="Implementation"
-            style="vertical-align: middle;"></a>]
+$$P(\neg\varphi)\leq\varepsilon$$
 
-- ***Multi-Agent Coordination***: Global safety probability is preserved through structured interaction mechanisms, including auction-based coordination.
-Risk is managed compositionally rather than centrally enforced. [<a href="https://arxiv.org/abs/2404.02111" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>][<a href="https://github.com/zhang-zengjie/tasmas" title="Implementation"><img src="logos/code-svgrepo-com.svg" 
-            alt="Implementation" 
-            width="20"
-            title="Implementation"
-            style="vertical-align: middle;"></a>]
+The research combines stochastic expansions, probabilistic modelling, and model predictive control (MPC) to characterize uncertainty propagation and incorporate quantitative risk measures into control decisions for autonomous driving and multi-agent robotic systems. This uncertainty-characterization paradigm is also extended in complementary studies to broader performance measures, including the Average Communication Rate (ACR) in event-triggered control systems.
 
-- ***Scalable Specification Decomposition***: Complex specifications are decomposed into phase-based contracts with sound composition rules, improving scalability without sacrificing formal guarantees. [<a href="https://arxiv.org/abs/2303.17086" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>][<a href="https://github.com/zhang-zengjie/modustl" title="Implementation"><img src="logos/code-svgrepo-com.svg" 
-            alt="Implementation" 
-            width="20"
-            title="Implementation"
-            style="vertical-align: middle;"></a>]
+**Together, these studies connect stochastic uncertainty characterization, quantitative safety assessment, and risk-aware control, providing a quantitative basis for the design of safety-critical systems under uncertainty.**
 
-These perspectives are instantiated in [***SymAware***](https://gitlab.mpi-sws.org/sadegh/eicsymaware) [<a href="https://arxiv.org/abs/2409.14833" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>][<a href="https://github.com/zhang-zengjie/tasmas-symaware-base" title="Implementation"><img src="logos/code-svgrepo-com.svg" 
-            alt="Implementation" 
-            width="20"
-            title="Implementation"
-            style="vertical-align: middle;"></a>][ <a href="https://gitlab.mpi-sws.org/sadegh/eicsymaware" title="Dataset"><img src="logos/data-service-svgrepo-com.svg" 
-            alt="Dataset" 
-            width="16"
-            title="Dataset"
-            style="vertical-align: middle;"></a> ], a modular risk-aware control framework designed around explicit interfaces for risk definition, probabilistic computation, and controller integration. The objective of the framework is not merely safer control, but rather a bridge between formal specification reasoning and control-theoretic design under uncertainty at the architectural level. By redefining risk as a quantifiable boundary of acceptable violation probability, safety becomes measurable, compositional, and synthesizable. This perspective enables scalable, system-level safety guarantees in environments where uncertainty and interaction are fundamental rather than exceptional.
+### Selected Work
+
+- [*Intention-Aware Control Based on Belief-Space Specifications and Stochastic Expansion*](https://arxiv.org/abs/2404.09037) · [*Repository*](https://github.com/zhang-zengjie/pce-intent-aware-control) · [*Media*](https://youtu.be/Pvaj_e2hlY0?si=6VZd67yJaP3ChGmM)
+
+- [*Risk-Aware MPC for Stochastic Systems with Runtime Temporal Logics*](https://arxiv.org/abs/2402.03165) · [*Repository*](https://github.com/zhang-zengjie/ram-ruts)
+
+- [*Risk-Aware Real-Time Task Allocation for Stochastic Multi-Agent Systems under STL Specifications*](https://arxiv.org/abs/2404.02111) · [*Repository*](https://github.com/zhang-zengjie/tasmas)
+
+- [*SymAware: A Software Development Framework for Trustworthy Multi-Agent Systems with Situational Awareness*](https://arxiv.org/abs/2409.14833) · [*Repository*](https://gitlab.mpi-sws.org/sadegh/eicsymaware)
+
+### Explorative Work
+
+- [*Average Communication Rate for Event-Triggered Stochastic Control Systems*](https://arxiv.org/abs/2301.05445)
+- [*Modularized Control Synthesis for Complex Signal Temporal Logic Specifications*](https://arxiv.org/abs/2303.17086) · [*Repository*](https://github.com/zhang-zengjie/modustl)
+

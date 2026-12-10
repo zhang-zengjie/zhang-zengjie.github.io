@@ -1,17 +1,20 @@
 // js/project-loader.js
 class ProjectLoader extends MarkdownLoader {
-  constructor() {
+  constructor(options = {}) {
     super({
-      indexUrl: 'projects/index.json',
-      enableMath: true
+      indexUrl: options.indexUrl,
+      enableMath: true,
+      enableMermaid: false
     });
+    // 新增：卡片挂载的容器 id，默认沿用原来的
+    this.containerId = options.containerId;
   }
 
   // 加载所有项目并渲染
   async loadAndRenderAllProjects() {
     try {
       const projects = await this.loadIndex();
-      const container = document.getElementById('projects-container');
+      const container = document.getElementById(this.containerId);
       
       if (!container) return;
       
@@ -59,14 +62,8 @@ class ProjectLoader extends MarkdownLoader {
     toggleBtn.onclick = (e) => {
       e.preventDefault();
       const isExpanded = descWrapper.classList.contains('expanded');
-      
-      if (isExpanded) {
-        descWrapper.classList.remove('expanded');
-        toggleBtn.textContent = 'Collapse';
-      } else {
-        descWrapper.classList.add('expanded');
-        toggleBtn.textContent = 'Collapse';
-      }
+      descWrapper.classList.toggle('expanded');
+      toggleBtn.textContent = isExpanded ? 'Expand' : 'Collapse';
     };
     card.appendChild(toggleBtn);
     

@@ -1,31 +1,31 @@
 [
   {
     "id": "risk-aware-control",
-    "title": "Risk Awareness as a Correct-by-Design Philosophy (2023 - 2024)",
+    "title": "Risk-Aware Design via Quantitative Safety Assessment (2023 - 2024)",
     "date": "2023 - 2024",
     "file": "projects/risk-aware-control.md"
   },
   {
     "id": "digital-twin-validation",
-    "title": "Digital-Twin Validation as Scalable Verification Infrastructure (2021 - 2024)",
+    "title": "Hardware-Informed Simulation for Verificatoin and Validation (2021 - 2024)",
     "date": "2021 - 2024",
     "file": "projects/digital-twin.md"
   },
   {
     "id": "ai-driven-planning",
-    "title": "AI-Driven Planning as Cognitive Integration Layer (2021 - 2022)",
+    "title": "AI-Driven Robot Learning through Safety-Informed Representations (2021 - 2022)",
     "date": "2021 - 2022",
     "file": "projects/learning-based.md"
   },
   {
     "id": "invariance-based-safety",
-    "title": "Invariance-Based Safety as a Deterministic Foundation (2019 - 2020)",
+    "title": "Invariant-Based Control for Formal Safety Assurance (2019 - 2020)",
     "date": "2019 - 2020",
     "file": "projects/invariance.md"
   },
   {
     "id": "information-reconstruction",
-    "title": "Information Reconstruction as Structural Signal Engineering (2015 - 2018)",
+    "title": "Disturbance Estimation and Early Collision Detection for Robotic Safety (2015 - 2018)",
     "date": "2015 - 2018",
     "file": "projects/reconstruction.md"
   }

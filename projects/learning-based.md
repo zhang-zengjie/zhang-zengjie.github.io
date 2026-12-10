@@ -1,37 +1,26 @@
-This line of work studies how AI-driven autonomous systems learn constraint-consistent behavior through the integration of structured priors within reinforcement learning-based planners.
+AI-driven autonomous robots increasingly rely on learning-based methods to acquire complex behaviours and make decisions in dynamic environments. However, reinforcement learning directly in high-dimensional action spaces often requires extensive interaction data and provides limited structural guidance for behaviour generation. In safety-relevant tasks, explicitly incorporating hard safety constraints into policy learning can further complicate the optimization process, while unconstrained exploration does not inherently prevent undesirable motions. These challenges motivate the development of learning approaches that introduce safety-relevant prior knowledge into the representation of the decision-making problem itself.
 
-Rather than encoding safety solely via reward penalties, I investigated how explicit structural information as priors can reduce exploration complexity and bias policy search toward constraint-aware schemes. Three types of priors are considered:
+This research investigates a central challenge:
 
-- ***Dynamic Movement Primitives (DMP)** as motion templates* [<a href="https://arxiv.org/abs/2304.05703" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>]
+> How can learning-based robotic motion generation become more data-efficient and safety-aware by incorporating prior knowledge into the representation of robot actions and behaviours?
 
-- ***Implicit policies** derived from human demonstration data* [<a href="https://arxiv.org/abs/2307.16062" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>][<a href="https://zenodo.org/records/11237604" title="Implementation"><img src="logos/code-svgrepo-com.svg" 
-            alt="Implementation" 
-            width="20"
-            title="Implementation"
-            style="vertical-align: middle;"></a>][ <a href="https://zenodo.org/records/11237258" title="Dataset"><img src="logos/data-service-svgrepo-com.svg" 
-            alt="Dataset" 
-            width="16"
-            title="Dataset"
-            style="vertical-align: middle;"></a> ][ <a href="https://youtu.be/o9tD9N-rEOc" title="Demo Video"><img src="logos/video-svgrepo-com.svg" 
-            alt="Demo Video" 
-            width="20"
-            title="Demo Video"
-            style="vertical-align: middle;"></a> ]
+The research explores two complementary forms of **safety-informed representation**, introducing prior knowledge from two independent sources: engineered motion structures and human demonstrations.
 
-- ***Environmental symmetries** as geometric heuristics* [<a href="https://arxiv.org/abs/2304.06055" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>]
+**Engineered Motion Representations:** Dynamic Movement Primitives (DMPs) map the original action space into a lower-dimensional, parameterized motion space. This representation embeds structured motion patterns and, through the incorporation of artificial potential fields, introduces an inherent soft tendency towards obstacle avoidance. Rather than learning arbitrary motion trajectories directly, reinforcement learning operates on a more structured decision space with built-in behavioural preferences.
 
-Empirical results in robotic obstacle-avoidance tasks demonstrate accelerated convergence and reduced policy variance. More importantly, the study reveals a structural limitation: even with structured priors, learned policies remain stochastic and statistically reliable. They are still difficult to characterize analytically or certify at the trajectory level.
+**Demonstration-Derived Behavioural Representations:** Implicit Behavioural Cloning (IBC) learns behavioural distributions from human demonstrations, capturing multimodal patterns that may be difficult to represent through conventional explicit behavioural cloning. These demonstrations provide an additional source of prior knowledge, allowing learned policies to exploit human behavioural tendencies, including implicit obstacle-avoidance strategies.
 
-This insight exposes a fundamental gap between learning-driven capability and formally verifiable safety. While priors facilitate the acquisition of safe patterns, they do not by themselves yield quantifiable guarantees. This realization motivated my subsequent work on risk-aware control that persues presevation of probabilistic specification satisfaction, and specification-centered validation frameworks that verifies AI-driven systems with explicit and structured knowledge.
+Further investigations extend this representation-oriented approach by exploiting environmental symmetries as additional structural priors and developing optimization-based methods for automatically determining DMP parameters.
+
+By combining different types of safety-informed representations, these studies illustrate complementary ways of guiding learning towards more efficient and desirable behaviours. Such safety-informed representations provide a useful design direction for learning-based autonomous systems, while remaining distinct from formal safety constraints and guarantees.
+
+### Primary Work
+
+- [*Using Implicit Behavior Cloning and Dynamic Movement Primitive to Facilitate Reinforcement Learning for Robot Motion Planning*](https://arxiv.org/abs/2307.16062) · [*Repository*](https://zenodo.org/records/11237604) · [*Dataset*](https://zenodo.org/records/11237258) · [*Media*](https://youtu.be/o9tD9N-rEOc)
+
+
+### Supportive Work
+
+- [*Sample-Efficient Reinforcement Learning with Symmetry-Guided Demonstrations for Robotic Manipulation*](https://arxiv.org/abs/2304.06055)
+
+- [*Human-Robot Skill Transfer with Enhanced Compliance via Dynamic Movement Primitives*](https://arxiv.org/abs/2304.05703)

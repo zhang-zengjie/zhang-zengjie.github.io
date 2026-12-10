@@ -1,42 +1,15 @@
-This line of work investigates the feasibility and architectural implications of digital-twin–based validation for AI-enabled autonomy. Rather than treating simulation as a prototyping convenience, this work positions digital twins as validation infrastructure designed to support scalable, repeatable, and specification-driven testing. It asks a structural question: can virtual entities reliably substitute physical systems for specification-centered verification prior to real-world deployment?
+Simulation-based testing provides a safe and cost-effective environment for developing and evaluating autonomous systems before physical deployment. However, the reliability of simulation-based validation depends on how accurately the simulated system reproduces the behavior of its physical counterpart. Discrepancies between simulated and real-world dynamics can undermine the validity of test results and limit their transferability to physical systems.
 
-Two complementary modeling paradigms were explored to synchronize virtual and physical systems:
+This research investigates methods for developing realistic simulation environments for autonomous systems, with a focus on hardware-informed modelling, simulation fidelity, and sim-to-real evaluation. Two experimental testbeds were developed, covering a *Kinova Gen3 robotic manipulator* and an *F1TENTH autonomous vehicle*.
 
-- ***Physics-based model*** [<a href="https://www.researchgate.net/publication/361946429_A_High-Fidelity_Simulation_Platform_for_Industrial_Manufacturing_by_Incorporating_Robotic_Dynamics_Into_an_Industrial_Simulation_Tool" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>][<a href="https://github.com/zhang-zengjie/ciros-digital-twinning" title="Implementation"><img src="logos/code-svgrepo-com.svg" 
-            alt="Implementation" 
-            width="20"
-            title="Implementation"
-            style="vertical-align: middle;"></a>][ <a href="https://youtu.be/aTvu2ilaggw?si=YERAEuV-covoRKE7" title="Demo Video"><img src="logos/video-svgrepo-com.svg" 
-            alt="Demo Video" 
-            width="20"
-            title="Demo Video"
-            style="vertical-align: middle;"></a> ]
+The work combines physics-based characterization and data-driven modelling to improve simulation fidelity. For the Kinova Gen3 platform, stochastic simulation experiments were used to characterize the physical properties of the simulation engine and derive domain-randomization parameters for reinforcement learning-based control. For the F1TENTH platform, recurrent neural networks (RNNs) were employed to develop a data-driven vehicle dynamics model, alongside a decision-making controller generated from formal rules and low-level control modules including Pure Pursuit, Adaptive Cruise Control (ACC), and Automatic Emergency Braking (AEB).
 
+Both platforms were experimentally evaluated by comparing simulated and physical trajectories to characterize the sim-to-real gap. These studies provide practical insights into simulation fidelity, model calibration, and the applicability of simulation environments for developing and evaluating autonomous systems.
 
-- ***Data-driven model*** [<a href="https://arxiv.org/abs/2507.02313" title="Publication"><img src="logos/text-document-svgrepo-com.svg" 
-            alt="Publication" 
-            width="20"
-            title="Publication"
-            style="vertical-align: middle;"></a>][<a href="https://github.com/zhang-zengjie/dl-vehicle-model" title="Implementation"><img src="logos/code-svgrepo-com.svg" 
-            alt="Implementation" 
-            width="20"
-            title="Implementation"
-            style="vertical-align: middle;"></a>][ <a href="https://zenodo.org/records/12536536" title="Dataset"><img src="logos/data-service-svgrepo-com.svg" 
-            alt="Dataset" 
-            width="16"
-            title="Dataset"
-            style="vertical-align: middle;"></a> ][ <a href="https://youtu.be/aTvu2ilaggw" title="Demo Video"><img src="logos/video-svgrepo-com.svg" 
-            alt="Demo Video" 
-            width="20"
-            title="Demo Video"
-            style="vertical-align: middle;"></a> ]
+### Selected Work
 
-Empirical studies in robotic manipulators and mobile platforms demonstrated that data-driven models can achieve superior behavioral fidelity in reproducing hardware dynamics. However, unlike physics-based models, their generalization guarantees remain uncertified, highlighting a trade-off between fidelity and formal assurance. This establishes a key architectural tension in digital-twin validation: ***accuracy*** versus ***provability***.
+- [*A High-Fidelity Simulation Platform for Industrial Manufacturing by Incorporating Robotic Dynamics Into an Industrial Simulation Tool*](https://www.researchgate.net/publication/361946429_A_High-Fidelity_Simulation_Platform_for_Industrial_Manufacturing_by_Incorporating_Robotic_Dynamics_Into_an_Industrial_Simulation_Tool)
 
-A digital twin is meaningful only if its state remains aligned with its physical counterpart. Experiments revealed that, in small-scale or single-agent settings, synchronization overhead is negligible. However, in large-scale or multi-agent scenarios, maintaining cross-entity consistency may become a dominant systems challenge. State alignment, timing consistency, and data management are not just implementation details. Instead, they are architectural constraints that determine whether validation results transfer meaningfully to physical deployment.
+- [*Facilitating Sim-to-real by Intrinsic Stochasticity of Real-Time Simulation in Reinforcement Learning for Robot Manipulation*](https://arxiv.org/abs/2304.06056)
 
-A broader insight of this work is that digital twins make autonomy validation tractable at scale, but only when treated as a systems architecture rather than a visualization tool. From a layered prospective, virtualization offers scalability, modeling choices determine fidelity, while synchronization governs credibility. When these layers are coherently designed, digital twins become an enabling substrate for specification-centered validation of AI-enabled systems before real-world exposure.
+- [*A Vehicle-in-the-Loop Simulator with AI-Powered Digital Twins for Testing Automated Driving Controllers*](https://arxiv.org/abs/2507.02313)
