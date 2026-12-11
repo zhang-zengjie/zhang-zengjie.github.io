@@ -12,7 +12,9 @@ $$P(\neg\varphi)\leq\varepsilon$$
 
 The research combines stochastic expansions, probabilistic modelling, and model predictive control (MPC) to characterize uncertainty propagation and incorporate quantitative risk measures into control decisions for autonomous driving and multi-agent robotic systems. This uncertainty-characterization paradigm is also extended in complementary studies to broader performance measures, including the Average Communication Rate (ACR) in event-triggered control systems.
 
-**Together, these studies connect stochastic uncertainty characterization, quantitative safety assessment, and risk-aware control, providing a quantitative basis for the design of safety-critical systems under uncertainty.**
+These studies connect stochastic uncertainty characterization, quantitative safety assessment, and risk-aware control, providing a quantitative basis for the design of safety-critical systems under uncertainty.
+
+**Technical Focus:** *Model Predictive Control* · *Stochastic Expansion* · *Signal Temporal Logic* · *Multi-Agent System* · *Probabilistic Inference*
 
 ### Selected Work
 

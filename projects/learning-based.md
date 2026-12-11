@@ -1,18 +1,20 @@
-AI-driven autonomous robots increasingly rely on learning-based methods to acquire complex behaviours and make decisions in dynamic environments. However, reinforcement learning directly in high-dimensional action spaces often requires extensive interaction data and provides limited structural guidance for behaviour generation. In safety-relevant tasks, explicitly incorporating hard safety constraints into policy learning can further complicate the optimization process, while unconstrained exploration does not inherently prevent undesirable motions. These challenges motivate the development of learning approaches that introduce safety-relevant prior knowledge into the representation of the decision-making problem itself.
+AI-driven autonomous robots increasingly rely on learning-based methods for decision-making in dynamic environments. However, reinforcement learning in high-dimensional action spaces requires extensive interaction data and offers limited structural guidance. Explicit safety constraints can further complicate policy optimization, while unconstrained exploration does not inherently prevent undesirable behaviours. These challenges motivate incorporating safety-relevant prior knowledge directly into the representation of robot actions and behaviours.
 
-This research investigates a central challenge:
+This research investigates:
 
-> How can learning-based robotic motion generation become more data-efficient and safety-aware by incorporating prior knowledge into the representation of robot actions and behaviours?
+> How can prior knowledge embedded in action and behavioural representations improve the data efficiency and safety awareness of learning-based robotic motion generation?
 
-The research explores two complementary forms of **safety-informed representation**, introducing prior knowledge from two independent sources: engineered motion structures and human demonstrations.
+The research explores two complementary **safety-informed representations**, derived from engineered motion structures and human demonstrations.
 
-**Engineered Motion Representations:** Dynamic Movement Primitives (DMPs) map the original action space into a lower-dimensional, parameterized motion space. This representation embeds structured motion patterns and, through the incorporation of artificial potential fields, introduces an inherent soft tendency towards obstacle avoidance. Rather than learning arbitrary motion trajectories directly, reinforcement learning operates on a more structured decision space with built-in behavioural preferences.
+- **Engineered Motion Representations:** Dynamic Movement Primitives (DMPs) map the original action space into a lower-dimensional, parameterized motion space. Combined with artificial potential fields, they embed structured motion patterns and soft obstacle-avoidance tendencies, guiding reinforcement learning towards more desirable behaviours.
 
-**Demonstration-Derived Behavioural Representations:** Implicit Behavioural Cloning (IBC) learns behavioural distributions from human demonstrations, capturing multimodal patterns that may be difficult to represent through conventional explicit behavioural cloning. These demonstrations provide an additional source of prior knowledge, allowing learned policies to exploit human behavioural tendencies, including implicit obstacle-avoidance strategies.
+- **Demonstration-Derived Behavioural Representations:** Implicit Behavioural Cloning (IBC) learns multimodal behavioural distributions from human demonstrations, capturing diverse strategies, including implicit obstacle-avoidance behaviours, as prior knowledge for policy learning.
 
-Further investigations extend this representation-oriented approach by exploiting environmental symmetries as additional structural priors and developing optimization-based methods for automatically determining DMP parameters.
+Further investigations extend this approach by exploiting environmental symmetries as structural priors and developing optimization-based methods for automatic DMP parameter selection.
 
-By combining different types of safety-informed representations, these studies illustrate complementary ways of guiding learning towards more efficient and desirable behaviours. Such safety-informed representations provide a useful design direction for learning-based autonomous systems, while remaining distinct from formal safety constraints and guarantees.
+These studies demonstrate how engineered motion structures and demonstration-derived behavioural knowledge can guide learning towards more efficient and desirable behaviours. These representations offer a complementary approach to safety-aware learning, distinct from explicit safety constraints and formal guarantees.
+
+**Technical Focus:** *Reinforcement Learning* · *Motion Primitives* · *Imitation Learning* · *Heuristic Representations*
 
 ### Primary Work
 

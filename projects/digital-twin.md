@@ -6,6 +6,8 @@ The work combines physics-based characterization and data-driven modelling to im
 
 Both platforms were experimentally evaluated by comparing simulated and physical trajectories to characterize the sim-to-real gap. These studies provide practical insights into simulation fidelity, model calibration, and the applicability of simulation environments for developing and evaluating autonomous systems.
 
+**Technical Focus:** *Stochastic Analysis* · *Deep Learning* · *Domain Randomization* · *Quantification of Sim-to-Real Gaps*
+
 ### Selected Work
 
 - [*A High-Fidelity Simulation Platform for Industrial Manufacturing by Incorporating Robotic Dynamics Into an Industrial Simulation Tool*](https://www.researchgate.net/publication/361946429_A_High-Fidelity_Simulation_Platform_for_Industrial_Manufacturing_by_Incorporating_Robotic_Dynamics_Into_an_Industrial_Simulation_Tool)

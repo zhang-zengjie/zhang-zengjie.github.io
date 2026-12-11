@@ -4,7 +4,7 @@ The research explores robust optimal control under bounded disturbances and unce
 
 These studies demonstrate how the distinctive mathematical structures of nonlinear networked systems can simultaneously introduce challenging estimation and control problems and provide opportunities for developing analytical solutions and exploring estimation methods beyond conventional assumptions.
 
-**Technical Focus:** Nonlinear networked systems · Robust optimal control · Kalman filtering · Stochastic estimation and control · Separation principle
+**Technical Focus:** *Nonlinear networked systems* · *Robust optimal control* · *Kalman filtering* · *Stochastic estimation and control* · *Separation principle*
 
 ### Selected Work
 

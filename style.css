@@ -6,9 +6,10 @@
   --bg: #ffffff;
   --text: #2b2b2b;
   --muted: #6f6a63;
-  --accent: #8b6b3e;
+  --accent: #7b5f31;
   --subaccent: #a1762b;
   --border: #ece7df;
+  --boxbg: #f6ede4;
 }
 
 * {
@@ -33,7 +34,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h2 {
-  margin: 40px 0px 10px 0px;
+  margin: 40px 0px 5px 0px;
 }
 
 p {
@@ -228,7 +229,7 @@ article code {
   font-weight: 600;
   margin-bottom: 0px;
   margin-top: 0px;
-  border-bottom: 1px solid #8b6b3e;
+  border-bottom: 1px solid var(--accent);
   padding-bottom: 4px;
 }
 
@@ -270,6 +271,15 @@ article code {
   height: 80px;
   background: linear-gradient(to bottom, transparent, var(--bg) 90%);
   pointer-events: none;
+}
+
+/* 不启用折叠：全部显示，无渐变 */
+.project-description-wrapper.no-fold {
+  max-height: none;
+  overflow: visible;
+}
+.project-description-wrapper.no-fold::after {
+  display: none;
 }
 
 /* 项目描述文字样式 */
@@ -409,8 +419,86 @@ article code {
 .project-description blockquote {
   margin: 1em 0;
   padding: 0.5em 1em;
-  border-left: 4px solid #7b5f31;
-  background: #f6ede4;
-  color: #4d4c4c;
+  border-left: 4px solid var(--accent);
+  background: var(--boxbg);
+  color: var(--text);
   font-style: italic;
+}
+
+/* ===== Sidebar 自定义 badge ===== */
+.profile-card {
+  text-align: center;
+}
+
+.profile-photo-link {
+  display: inline-block;
+  line-height: 0;
+}
+
+.profile-photo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border, #e5e5e5);
+  transition: border-color 0.2s ease;
+}
+
+.profile-photo-link:hover .profile-photo {
+  border-color: var(--accent, #7b5f31);
+}
+
+.profile-name {
+  margin-top: 0.7em;
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--text, #222);
+}
+
+.profile-tagline {
+  margin-top: 0.25em;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text-muted, #666);
+  line-height: 1.4;
+}
+
+.profile-links {
+  margin-top: 0.6em;
+  font-size: 1rem;
+}
+
+.profile-links a {
+  color: var(--accent, #7b5f31);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.profile-links a:hover {
+  border-bottom-color: currentColor;
+}
+
+.profile-sep {
+  color: var(--text-muted, #bbb);
+  margin: 0 0.3em;
+}
+
+/* 渠道图标行 */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.1em;
+  margin-top: 1.2em;
+}
+
+.social-links a {
+  color: var(--text-muted, #888);
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social-links a:hover {
+  color: var(--accent, #7b5f31);
+  transform: translateY(-1px);
 }

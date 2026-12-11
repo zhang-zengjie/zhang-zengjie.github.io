@@ -1,19 +1,18 @@
+Safety-critical control aims to ensure that robotic and autonomous systems satisfy safety constraints throughout their operation while achieving their control objectives. This research investigates **invariance-based safety control**, addressing the challenge:
 
-Robotic and autonomous systems must satisfy safety constraints throughout their operation, not merely achieve their intended control objectives. For systems with well-characterized dynamics, a fundamental approach to establishing deterministic safety is to design controllers that keep system states within a prescribed safe region as the system evolves.
+> How can control laws enforce safety constraints while preserving desired system behaviour?
 
-This research investigates **invariance-based safety control**, addressing a central challenge:
+Three complementary approaches were developed based on nonlinear control theory and set invariance.
 
-> How can control laws be designed to ensure that system trajectories remain within prescribed safety constraints while maintaining the desired system behaviour?
+- **Switching-Based Safety Control** augments nominal controllers for robotic manipulators with boundary-aware switching mechanisms, modifying closed-loop dynamics when necessary to maintain prescribed state constraints while achieving tracking objectives.
 
-The research develops three complementary approaches based on nonlinear control theory and set invariance.
+- **Barrier-Lyapunov-Based Safety Design** incorporates barrier-Lyapunov functions into the control design of multi-agent UAV systems, establishing forward invariance of the admissible region and ensuring that all agents remain within prescribed safety constraints under specified assumptions.
 
-**Switching-Based Safety Control** employs boundary-aware switching mechanisms to augment nominal controllers for robotic manipulators. By incorporating safety-related switching laws into the control design, the approach modifies the closed-loop dynamics when necessary to maintain prescribed state constraints while achieving the intended tracking objectives.
+- **CBF-Based Safety Filtering** employs Control Barrier Functions (CBFs) and optimization-based input adjustment to enforce safety conditions in multi-agent systems. The filter modifies nominal control inputs only when necessary, preserving the original control objective whenever feasible.
 
-**Barrier-Lyapunov-Based Safety Design** incorporates barrier-Lyapunov functions into the design of an multi-agent UAV system to establish safety properties alongside the desired system behaviour. By embedding barrier conditions into the design and analysis of the control law, the approach ensures that the trajectories of all agents remain within the prescribed admissible region, establishing forward invariance under the specified system assumptions.
+All three approaches are supported by rigorous mathematical analysis, including stability and forward-invariance proofs under their respective assumptions. Together, they demonstrate complementary approaches to safety-critical control through switching-based design, barrier-based synthesis, and optimization-based safety filtering.
 
-**CBF-Based Safety Filtering** uses Control Barrier Functions (CBFs) and optimization-based control adjustment to enforce safety conditions in multi-agent systems. Rather than redesigning the nominal task controller, the safety filter modifies its control inputs when necessary to satisfy barrier-based safety conditions, while preserving the nominal control objective whenever feasible.
-
-All three approaches are supported by rigorous mathematical analysis, including stability and forward-invariance proofs under their respective system assumptions. Together, they demonstrate complementary mechanisms for incorporating formally defined safety properties into control-system design, ranging from switching-based and barrier-based controller synthesis to optimization-based safety filtering.
+**Technical Focus:** *Invariance-Based Control* · *Control Barrier Functions* · *Barrier Lyapunov Functions*
 
 ### Selected Work
 

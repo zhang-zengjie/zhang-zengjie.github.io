@@ -8,6 +8,7 @@ class ProjectLoader extends MarkdownLoader {
     });
     // 新增：卡片挂载的容器 id，默认沿用原来的
     this.containerId = options.containerId;
+    this.enableFolding = options.enableFolding !== false;
   }
 
   // 加载所有项目并渲染
@@ -56,16 +57,22 @@ class ProjectLoader extends MarkdownLoader {
     card.appendChild(descWrapper);
     
     // 展开/收起按钮
-    const toggleBtn = document.createElement('button');
-    toggleBtn.className = 'toggle-button';
-    toggleBtn.textContent = 'Expand';
-    toggleBtn.onclick = (e) => {
-      e.preventDefault();
-      const isExpanded = descWrapper.classList.contains('expanded');
-      descWrapper.classList.toggle('expanded');
-      toggleBtn.textContent = isExpanded ? 'Expand' : 'Collapse';
-    };
-    card.appendChild(toggleBtn);
+    if (this.enableFolding) {
+      descWrapper.classList.add('collapsed');   // 让渐变/截断生效（见下方 CSS 说明）
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.className = 'toggle-button';
+      toggleBtn.textContent = 'Expand';
+      toggleBtn.onclick = (e) => {
+        e.preventDefault();
+        const isExpanded = descWrapper.classList.contains('expanded');
+        descWrapper.classList.toggle('expanded');
+        toggleBtn.textContent = isExpanded ? 'Expand' : 'Collapse';
+      };
+      card.appendChild(toggleBtn);
+    } else {
+      descWrapper.classList.add('no-fold');   // 关键
+    }
     
     // 项目链接
     if (project.links) {

@@ -7,7 +7,7 @@
   },
   {
     "id": "digital-twin-validation",
-    "title": "Hardware-Informed Simulation for Verificatoin and Validation (2021 - 2024)",
+    "title": "Hardware-Informed Simulation for Verification and Validation (2021 - 2024)",
     "date": "2021 - 2024",
     "file": "projects/digital-twin.md"
   },
@@ -19,7 +19,7 @@
   },
   {
     "id": "invariance-based-safety",
-    "title": "Invariant-Based Control for Formal Safety Assurance (2019 - 2020)",
+    "title": "Safety-Critical Control via Invariance-Based Guarantees (2019–2020)",
     "date": "2019 - 2020",
     "file": "projects/invariance.md"
   },
