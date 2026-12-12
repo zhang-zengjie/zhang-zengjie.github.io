@@ -6,15 +6,15 @@ This research investigates:
 
 The research explores two complementary **safety-informed representations**, derived from engineered motion structures and human demonstrations.
 
-- **Engineered Motion Representations:** Dynamic Movement Primitives (DMPs) map the original action space into a lower-dimensional, parameterized motion space. Combined with artificial potential fields, they embed structured motion patterns and soft obstacle-avoidance tendencies, guiding reinforcement learning towards more desirable behaviours.
+- **Engineered Motion Representations:** *Dynamic Movement Primitives (DMPs)* map the original action space into a lower-dimensional, parameterized motion space. Combined with artificial potential fields, they are able to guide reinforcement learning towards more desirable behaviours with embed structured motion patterns and soft obstacle-avoidance tendencies.
 
-- **Demonstration-Derived Behavioural Representations:** Implicit Behavioural Cloning (IBC) learns multimodal behavioural distributions from human demonstrations, capturing diverse strategies, including implicit obstacle-avoidance behaviours, as prior knowledge for policy learning.
+- **Demonstration-Derived Behavioural Representations:** *Implicit Behavioural Cloning (IBC)* learns multi-modal behavioural distributions from human demonstrations, capturing diverse strategies, including implicit obstacle-avoidance behaviours, as prior knowledge for policy learning.
 
-Further investigations extend this approach by exploiting environmental symmetries as structural priors and developing optimization-based methods for automatic DMP parameter selection.
+Further studies extend this approach by exploiting environmental symmetries as structural priors and developing optimization-based methods for automatic DMP parameter selection.
 
-These studies demonstrate how engineered motion structures and demonstration-derived behavioural knowledge can guide learning towards more efficient and desirable behaviours. These representations offer a complementary approach to safety-aware learning, distinct from explicit safety constraints and formal guarantees.
+These studies demonstrate how safety-informed representations can guide learning towards more efficient and desirable behaviours. They offer a complementary approach to safety-aware learning, distinct from explicit safety constraints and formal guarantees.
 
-**Technical Focus:** *Reinforcement Learning* · *Motion Primitives* · *Imitation Learning* · *Heuristic Representations*
+**Technical Focus:** *Reinforcement Learning* · *Motion Primitives* · *Imitation Learning* · *Behaviorial Cloning* · *Representations*
 
 ### Primary Work
 

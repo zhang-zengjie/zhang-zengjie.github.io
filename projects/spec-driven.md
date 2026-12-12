@@ -2,8 +2,8 @@ Safety V&V of AI-driven autonomous systems is challenging due to their complex a
 
 This project develops a **specification-driven safety V&V framework** that organizes these activities around machine-readable safety requirements and their traceable relationships.
 
-The framework establishes a structured workflow from safety requirements to hazard analysis, scenario-based test design, and validation evidence. Formal specifications provide a common basis for organizing hazard-related information, structuring HARA activities, and linking identified risks to test scenarios and results. This traceability supports the construction and review of safety arguments.
+The framework establishes a structured and traceable workflow from safety requirements to hazard analysis, scenario-based test design, and validation evidence. Formal specifications provide a common basis for organizing hazard-related information, structuring HARA activities, and linking identified risks to test scenarios and results. This traceability supports the construction and review of safety arguments.
 
-To improve testing efficiency, the framework incorporates **risk-informed, iterative test optimization**. Test resources are progressively allocated to higher-risk scenarios, with coverage refined as evidence accumulates. This supports test-budget estimation and evidence management while reducing manual effort, validation costs, and time to market.
+To improve testing efficiency, the framework incorporates **risk-informed iterative test optimization**. Test resources are progressively allocated to higher-risk scenarios, with coverage refined as evidence accumulates. This supports test-budget estimation and evidence management while reducing manual effort, validation costs, and time to market.
 
-Developed through AZON-AI as an industrial technology-transfer initiative, the framework combines specification-driven engineering, safety assessment, and automated V&V workflow management for AI-driven autonomous systems.
+Developed through AZON-AI as an industrial technology-transfer initiative, the framework combines specification-driven engineering, safety assessment, evidence management, and automated V&V workflow for AI-driven autonomous systems.

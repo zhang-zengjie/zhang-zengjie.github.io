@@ -3,31 +3,31 @@
     "id": "risk-aware-control",
     "title": "Risk-Aware Design via Quantitative Safety Assessment (2023 - 2024)",
     "date": "2023 - 2024",
-    "file": "projects/risk-aware-control.md"
+    "file": "projects/risk-aware.md"
   },
   {
-    "id": "digital-twin-validation",
+    "id": "simulation",
     "title": "Hardware-Informed Simulation for Verification and Validation (2021 - 2024)",
     "date": "2021 - 2024",
-    "file": "projects/digital-twin.md"
+    "file": "projects/simulation.md"
   },
   {
-    "id": "ai-driven-planning",
+    "id": "robot-learning",
     "title": "AI-Driven Robot Learning through Safety-Informed Representations (2021 - 2022)",
     "date": "2021 - 2022",
-    "file": "projects/learning-based.md"
+    "file": "projects/learning.md"
   },
   {
     "id": "invariance-based-safety",
-    "title": "Safety-Critical Control via Invariance-Based Guarantees (2019–2020)",
-    "date": "2019 - 2020",
+    "title": "Safety-Critical Control via Invariance-Based Guarantees (2019–2022)",
+    "date": "2019 - 2022",
     "file": "projects/invariance.md"
   },
   {
-    "id": "information-reconstruction",
-    "title": "Disturbance Estimation and Early Collision Detection for Robotic Safety (2015 - 2018)",
-    "date": "2015 - 2018",
-    "file": "projects/reconstruction.md"
+    "id": "robotic-safety",
+    "title": "Disturbance Estimation and Early Collision Detection for Robotic Safety (2015 - 2020)",
+    "date": "2015 - 2020",
+    "file": "projects/robot.md"
   }
 ]
 
